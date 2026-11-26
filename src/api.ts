@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from "axios";
 
 export interface User {
   id: number;
@@ -9,7 +9,6 @@ export interface User {
 export interface TokenResponse {
   token: string;
 }
-
 
 export interface LocationResource {
   id: number;
@@ -33,20 +32,20 @@ export interface Ticket {
   resourceId: number;
   resourceName: string;
   description: string;
-  status: 'OPEN' | 'CLOSED';
+  status: "OPEN" | "CLOSED";
 }
 
 const rawBaseURL =
-  import.meta.env.VITE_API_URL || 'https://aulasoporte-api.aaron-navarro.workers.dev/api';
+  import.meta.env.VITE_API_URL || "https://aulasoporte-api.aaron-navarro.workers.dev/api";
 
 export const api = axios.create({
-  baseURL: rawBaseURL.replace(/\/+$/, ''),
+  baseURL: rawBaseURL.replace(/\/+$/, ""),
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token && config.headers && !config.url?.includes('/auth/')) {
-    config.headers.Authorization = `Bearer ${token}`;
+  const token = localStorage.getItem("token");
+  if (token && config.headers && !config.url?.includes("/auth/")) {
+    config.headers.Authorization = "Bearer " + token;
   }
   return config;
 });
@@ -57,10 +56,10 @@ api.interceptors.response.use(
     if (
       axios.isAxiosError(error) &&
       error.response?.status === 401 &&
-      !error.config?.url?.includes('/auth/')
+      !error.config?.url?.includes("/auth/")
     ) {
-      localStorage.removeItem('token');
-      window.location.href = '/login';
+      localStorage.removeItem("token");
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   },
@@ -71,12 +70,12 @@ export function apiError(err: unknown) {
     return {
       status: err.response.status,
       code: err.response.data?.code,
-      message: err.response.data?.message ?? 'Ocurrió un error con el servidor.',
+      message: err.response.data?.message ?? "Ocurrió un error con el servidor.",
     };
   }
   return {
     status: undefined,
     code: undefined,
-    message: 'No se pudo conectar con el servidor.',
+    message: "No se pudo conectar con el servidor.",
   };
 }

@@ -6,23 +6,23 @@ import {
   Route,
   Routes,
   useNavigate,
-} from 'react-router-dom';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { LocationsPage } from './pages/LocationsPage';
-import { LocationDetailPage } from './pages/LocationDetailPage';
-import { MyTicketsPage } from './pages/MyTicketsPage';
+} from "react-router-dom";
+import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { LocationsPage } from "./pages/LocationsPage";
+import { LocationDetailPage } from "./pages/LocationDetailPage";
+import { MyTicketsPage } from "./pages/MyTicketsPage";
 
 function ProtectedLayout() {
   const navigate = useNavigate();
 
-  if (!localStorage.getItem('token')) {
+  if (!localStorage.getItem("token")) {
     return <Navigate to="/login" replace />;
   }
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    navigate('/login', { replace: true });
+    localStorage.removeItem("token");
+    navigate("/login", { replace: true });
   };
 
   return (

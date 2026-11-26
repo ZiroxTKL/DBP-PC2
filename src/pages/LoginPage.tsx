@@ -1,38 +1,38 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { api, apiError } from '../api';
-import type { TokenResponse } from '../api';
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { api, apiError } from "../api";
+import type { TokenResponse } from "../api";
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
-      setError('Ingresa tu correo y contraseña.');
+      setError("Ingresa tu correo y contraseña.");
       return;
     }
 
     setSending(true);
     try {
-      const { data } = await api.post<TokenResponse>('/auth/login', {
+      const { data } = await api.post<TokenResponse>("/auth/login", {
         email: trimmedEmail,
         password,
       });
-      localStorage.setItem('token', data.token);
-      navigate('/dashboard');
+      localStorage.setItem("token", data.token);
+      navigate("/dashboard");
     } catch (err) {
       const { status, message } = apiError(err);
       if (status === 401) {
-        setError(message || 'Credenciales incorrectas.');
+        setError(message || "Credenciales incorrectas.");
       } else {
         setError(message);
       }
@@ -82,11 +82,11 @@ export function LoginPage() {
           disabled={sending}
           className="mt-2 rounded bg-black px-3 py-1 text-white disabled:opacity-40"
         >
-          {sending ? 'Ingresando...' : 'Ingresar'}
+          {sending ? "Ingresando..." : "Ingresar"}
         </button>
 
         <p className="mt-2 text-sm">
-          ¿No tienes cuenta?{' '}
+          ¿No tienes cuenta?{" "}
           <Link to="/register" className="underline">
             Regístrate
           </Link>
