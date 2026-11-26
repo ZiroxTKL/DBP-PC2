@@ -19,7 +19,6 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       <span className="text-sm">
         Página {totalPages === 0 ? 0 : page} de {totalPages}
       </span>
-
       <button
         type="button"
         className="rounded bg-black px-3 py-1 text-white disabled:opacity-40"

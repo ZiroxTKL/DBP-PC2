@@ -126,9 +126,9 @@ export function LocationDetailPage() {
       setSubmitSuccess("Solicitud de soporte registrada correctamente.");
       await refreshDetail(id);
     } catch (err) {
-      const { code, message } = apiError(err);
-      if (code === "LOCATION_CLOSED") {
-        setSubmitError(message || "El espacio está cerrado y no admite solicitudes.");
+      const { status, code, message } = apiError(err);
+      if (status === 409 && code === "LOCATION_CLOSED") {
+        setSubmitError("El espacio está cerrado y no admite solicitudes.");
         await refreshDetail(id);
       } else {
         setSubmitError(message);

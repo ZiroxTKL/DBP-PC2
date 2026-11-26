@@ -41,7 +41,7 @@ export function LocationCard({ location, showLink = false }: LocationCardProps) 
             to={"/location/" + location.id}
             className="inline-block rounded bg-black px-3 py-1 text-sm text-white"
           >
-            Ver detalle
+            Ver detallee
           </Link>
         </div>
       )}
