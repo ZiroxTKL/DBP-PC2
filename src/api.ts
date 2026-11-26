@@ -35,11 +35,11 @@ export interface Ticket {
   status: "OPEN" | "CLOSED";
 }
 
-const rawBaseURL =
+const baseUrl =
   import.meta.env.VITE_API_URL || "https://aulasoporte-api.aaron-navarro.workers.dev/api";
 
 export const api = axios.create({
-  baseURL: rawBaseURL.replace(/\/+$/, ""),
+  baseURL: baseUrl.replace(/\/+$/, ""),
 });
 
 api.interceptors.request.use((config) => {

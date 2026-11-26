@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api, apiError } from "../api";
 import type { User } from "../api";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -34,7 +34,7 @@ export function RegisterPage() {
     let nextEmailError = "";
     if (trimmedEmail.length === 0) {
       nextEmailError = "El correo electrónico es obligatorio.";
-    } else if (!EMAIL_REGEX.test(trimmedEmail)) {
+    } else if (!emailRegex.test(trimmedEmail)) {
       nextEmailError = "Ingresa un correo electrónico válido.";
     }
 

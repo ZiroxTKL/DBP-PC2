@@ -5,25 +5,25 @@ import { api, apiError } from "../api";
 import type { LocationResource, Ticket } from "../api";
 import { LocationCard } from "../components/LocationCard";
 
-const MIN_DESC = 10;
-const MAX_DESC = 200;
+const minDesc = 10;
+const maxDesc = 200;
 
 function validateDescription(value: string): string {
   const len = value.trim().length;
   if (len === 0) {
     return "La descripción del problema es obligatoria.";
   }
-  if (len < MIN_DESC) {
+  if (len < minDesc) {
     return (
       "La descripción del problema debe tener al menos " +
-      MIN_DESC +
+      minDesc +
       " caracteres tras recortar espacios."
     );
   }
-  if (len > MAX_DESC) {
+  if (len > maxDesc) {
     return (
       "La descripción del problema no puede superar los " +
-      MAX_DESC +
+      maxDesc +
       " caracteres tras recortar espacios."
     );
   }
@@ -179,7 +179,7 @@ export function LocationDetailPage() {
     <section className="flex flex-col gap-6">
       <div>
         <Link to="/dashboard" className="text-sm underline">
-          ← Volver al dashboard
+          Volver al dashboard
         </Link>
       </div>
 
@@ -198,7 +198,6 @@ export function LocationDetailPage() {
         <textarea
           id="description"
           rows={3}
-          aria-invalid={Boolean(fieldError)}
           value={description}
           onChange={(e) => handleDescriptionChange(e.target.value)}
           placeholder="Describe el problema entre 10 y 200 caracteres..."
@@ -208,7 +207,7 @@ export function LocationDetailPage() {
         <div className="flex items-center justify-between text-xs text-gray-600">
           <span>Texto de 10 a 200 caracteres tras recortar espacios.</span>
           <span>
-            {trimmedLength}/{MAX_DESC}
+            {trimmedLength}/{maxDesc}
           </span>
         </div>
 
@@ -239,7 +238,7 @@ export function LocationDetailPage() {
 
         {tickets.length === 0 ? (
           <p className="text-sm text-gray-600">
-            Aún no has creado solicitudes para este espacio.
+            Aun no has creado solicitudes para este espacio.
           </p>
         ) : (
           <ul className="flex flex-col gap-2">
@@ -248,7 +247,9 @@ export function LocationDetailPage() {
                 key={ticket.id}
                 className="flex items-start justify-between gap-2 rounded border p-3"
               >
-                <p className="text-sm">{ticket.description}</p>
+                <p className="text-sm">
+                  #{ticket.id} - {ticket.description}
+                </p>
                 <span
                   className={
                     "shrink-0 rounded px-2 py-0.5 text-xs font-medium " +

@@ -65,9 +65,13 @@ export function MyTicketsPage() {
       setActionSuccess("Solicitud cerrada correctamente.");
       await refreshTickets();
     } catch (err) {
-      const { code, message } = apiError(err);
-      if (code === "INVALID_STATE") {
-        setActionError(message || "La solicitud ya no está abierta.");
+      const { status, code, message } = apiError(err);
+      if (status === 409 && code === "INVALID_STATE") {
+        setActionError(
+          "El registro cambió de estado (" +
+            (message || "La solicitud ya no está abierta.") +
+            "). Lista actualizada desde el servidor.",
+        );
         await refreshTickets();
       } else {
         setActionError(message);
@@ -82,7 +86,7 @@ export function MyTicketsPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Mis solicitudes ({tickets.length})</h1>
         <Link to="/dashboard" className="text-sm underline">
-          Ver espacios
+          Volver al dashboard
         </Link>
       </div>
 
@@ -115,25 +119,32 @@ export function MyTicketsPage() {
           {tickets.map((ticket) => (
             <li key={ticket.id} className="flex flex-col gap-2 rounded border p-4">
               <div className="flex items-start justify-between gap-2">
-                <Link
-                  to={"/location/" + ticket.resourceId}
-                  className="font-semibold underline"
-                >
-                  {ticket.resourceName}
-                </Link>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-xs font-medium text-gray-500">
+                    ID: #{ticket.id}
+                  </span>
+                  <Link
+                    to={"/location/" + ticket.resourceId}
+                    className="font-semibold underline"
+                  >
+                    {ticket.resourceName}
+                  </Link>
+                </div>
                 <span
                   className={
-                    "rounded px-2 py-0.5 text-xs font-medium " +
+                    "shrink-0 rounded px-2 py-0.5 text-xs font-medium " +
                     (ticket.status === "OPEN"
                       ? "bg-green-100 text-green-800"
                       : "bg-gray-200 text-gray-700")
                   }
                 >
-                  {ticket.status}
+                  {ticket.status === "OPEN" ? "Abierta (OPEN)" : "Cerrada (CLOSED)"}
                 </span>
               </div>
 
-              <p className="text-sm text-gray-800">{ticket.description}</p>
+              <p className="text-sm text-gray-800">
+                <span className="font-medium">Descripción:</span> {ticket.description}
+              </p>
 
               {ticket.status === "OPEN" && (
                 <div>

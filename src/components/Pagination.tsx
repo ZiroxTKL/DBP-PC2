@@ -31,3 +31,4 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
     </nav>
   );
 }
+

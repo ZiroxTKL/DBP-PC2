@@ -5,7 +5,7 @@ import type { LocationResource, PageResponse } from "../api";
 import { LocationCard } from "../components/LocationCard";
 import { Pagination } from "../components/Pagination";
 
-const PAGE_SIZE = 5;
+const pageSize = 5;
 
 export function LocationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -22,7 +22,7 @@ export function LocationsPage() {
 
     api
       .get<PageResponse<LocationResource>>("/locations", {
-        params: { page, size: PAGE_SIZE },
+        params: { page, size: pageSize },
       })
       .then((res) => {
         if (!active) return;
